@@ -26,7 +26,12 @@ function TaskDetailPage() {
       }
    }
 
-   if (!task) return <p>Task doesnt exist!</p>;
+   if (!task) return ( <Stack direction='column'
+         alignItems='center'
+         justifyContent='center'
+         minHeight='80vh'>
+      <Typography variant='h4'>Task doesn't exist!</Typography>
+      </Stack> );
    return (
       <Stack
          direction='column'
