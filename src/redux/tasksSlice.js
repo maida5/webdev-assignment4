@@ -9,6 +9,12 @@ export const tasksSlice = createSlice({
          return tasks;
       },
       addTask: (state, action) => {
+         if (action.payload.trim() === "") {
+            console.warn("Cannot add empty task")
+            return state
+         }
+
+
          const newTask = {
             completed: false,
             description: action.payload,
@@ -26,6 +32,12 @@ export const tasksSlice = createSlice({
       },
       updateTask: (state, action) => {
          const { field, index, value } = action.payload;
+         console.log(field)
+
+         if (field === "description" && value.trim() === "") {
+            console.warn("Cannot add empty task")
+            return state
+         }
 
          const updatedTasks = state.map((task, idx) => {
             if (index == idx) {
